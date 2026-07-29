@@ -1,0 +1,3902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esraa Eid | Flutter Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <style>
+        /* Custom CSS */
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode-toggle:hover {
+            transform: rotate(30deg);
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Button press effect */
+        .btn-press-effect {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-press-effect:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-press-effect.reverse:active {
+            background-color: #1e40af;
+            color: white;
+        }
+        
+        /* Background patterns */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .dark body::before {
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+        }
+        
+        /* Navbar enhancements */
+        /* ==================== NAVBAR ==================== */
+.portfolio-nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 9999;
+  width: min(96%, 1380px);
+  transform: translateX(-50%);
+  border: 1px solid rgba(126, 156, 215, 0.16);
+  border-radius: 18px;
+  background: rgba(18, 28, 47, 0.9);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: all 0.3s ease;
+}
+
+.portfolio-nav.is-scrolled {
+  top: 7px;
+  background: rgba(10, 18, 32, 0.96);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-nav__inner {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  gap: 18px;
+  padding: 0 15px 0 20px;
+}
+
+.portfolio-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: #f6f8ff;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.portfolio-nav__brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3f8cff, #a85eff);
+  box-shadow: 0 0 16px rgba(102, 137, 255, 0.8);
+}
+
+.portfolio-nav__desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.portfolio-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: #aebbd0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.portfolio-nav__link i {
+  color: #7588a8;
+  font-size: 0.72rem;
+  transition: 0.25s ease;
+}
+
+.portfolio-nav__link::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 3px;
+  left: 10px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4088ff, #a860ff);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-nav__link:hover,
+.portfolio-nav__link.is-active {
+  color: #f2f6ff;
+  background: rgba(71, 116, 210, 0.14);
+}
+
+.portfolio-nav__link:hover i,
+.portfolio-nav__link.is-active i {
+  color: #9dc1ff;
+}
+
+.portfolio-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.portfolio-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.portfolio-nav__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(135deg, #397ef1, #8d52e6);
+  box-shadow: 0 8px 20px rgba(69, 104, 232, 0.28);
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.portfolio-nav__contact:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(100, 83, 235, 0.45);
+}
+
+.portfolio-nav__menu-btn {
+  display: none;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(126, 157, 217, 0.24);
+  border-radius: 11px;
+  color: #d3e0fc;
+  background: rgba(58, 76, 108, 0.25);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Mobile dropdown — closed */
+.portfolio-nav__mobile {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  padding: 0 13px;
+  border-top: 1px solid transparent;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.portfolio-nav__mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.portfolio-nav__mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid rgba(125, 158, 219, 0.12);
+  border-radius: 11px;
+  color: #b4c1d8;
+  background: rgba(50, 67, 98, 0.22);
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.portfolio-nav__mobile-link i {
+  width: 16px;
+  color: #91b5fb;
+}
+
+.portfolio-nav__mobile-link:hover,
+.portfolio-nav__mobile-link.is-active {
+  color: white;
+  border-color: rgba(88, 139, 255, 0.4);
+  background: rgba(59, 108, 219, 0.19);
+}
+
+.mobile-contact {
+  color: #e9d8ff;
+  border-color: rgba(170, 106, 255, 0.32);
+  background: rgba(128, 66, 221, 0.17);
+}
+
+/* Navbar fixed space */
+html {
+  scroll-padding-top: 105px;
+}
+
+/* Tablet */
+@media (max-width: 1170px) {
+  .portfolio-nav__link {
+    padding: 9px;
+  }
+
+  .portfolio-nav__link span {
+    display: none;
+  }
+
+  .portfolio-nav__link i {
+    font-size: 0.86rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 820px) {
+  .portfolio-nav {
+    top: 8px;
+    width: calc(100% - 20px);
+    border-radius: 15px;
+  }
+
+  .portfolio-nav__inner {
+    min-height: 58px;
+    padding: 0 12px 0 16px;
+  }
+
+  .portfolio-nav__desktop,
+  .portfolio-nav__contact {
+    display: none;
+  }
+
+  .portfolio-nav__menu-btn {
+    display: grid;
+  }
+
+  .portfolio-nav__mobile {
+    display: block;
+  }
+
+  /* Mobile dropdown — open */
+  .portfolio-nav__mobile.is-open {
+    max-height: 650px;
+    padding: 13px;
+    border-top-color: rgba(127, 158, 220, 0.15);
+  }
+}
+
+@media (max-width: 390px) {
+  .portfolio-nav__brand {
+    font-size: 1.1rem;
+  }
+
+  .portfolio-nav__mobile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+        
+        /* Article cards */
+        .article-card {
+            transition: all 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Typing animation */
+        .typing-text {
+            border-right: 2px solid;
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        /* Theme transition */
+        body, .navbar1 {
+            transition: background-color 0.5s ease, color 0.3s ease;
+        }
+        
+        /* Sun and moon animation */
+        .theme-toggle-icon {
+            position: relative;
+            width: 24px;
+            height: 24px;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .moon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(90deg);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .dark .sun {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+        
+        .dark .moon {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+            
+            .hero-image {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image, .about-text {
+                width: 100%;
+            }
+            
+            .about-image {
+                margin-bottom: 2rem;
+            }
+            
+            .project-grid, .article-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .contact-form, .contact-info {
+                width: 100%;
+            }
+            
+            .contact-info {
+                margin-top: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .project-grid, .article-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .add1{
+              /* width:300px; */
+        }
+        
+        @media (min-width: 768px) {
+            .add2 {
+                text-align:center !important;
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+              .add1{
+              width:100%;
+        }
+        }
+        :root {
+  --bg-dark: #0e1626;
+  --bg-section: #1d2a3c;
+  --card-bg: #202d3e;
+  --card-dark: #121b2d;
+  --text-main: #f7f8ff;
+  --text-muted: #aebbd0;
+  --blue: #377dff;
+  --purple: #8b4dff;
+  --border: rgba(142, 168, 211, 0.13);
+}
+
+/* Sections */
+.education,
+.experience {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0;
+  background: var(--bg-dark);
+    display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.experience {
+  background: var(--bg-section);
+
+
+}
+
+.education::before,
+.experience::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.education::before {
+  top: -180px;
+  right: -130px;
+  background: #3d61ff;
+}
+
+.experience::before {
+  bottom: -220px;
+  left: -120px;
+  background: #8648ff;
+}
+
+.section-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin-bottom: 46px;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #8dafff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-kicker i {
+  color: var(--blue);
+}
+
+.section__title {
+  margin: 13px 0;
+  color: var(--text-main);
+  font-size: clamp(2.2rem, 5vw, 3.7rem);
+  line-height: 1.1;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #3982ff, #a156ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* Education */
+.education-card-premium {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(36, 50, 70, 0.95),
+    rgba(18, 27, 45, 0.97)
+  );
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.education-card-premium:hover {
+  transform: translateY(-9px);
+  border-color: rgba(87, 130, 255, 0.55);
+}
+
+.education-card-premium__glow {
+  position: absolute;
+  top: -130px;
+  right: -100px;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 113, 255, 0.35), transparent 68%);
+  pointer-events: none;
+}
+
+.education-card-premium__top,
+.education-card-premium__footer,
+.experience-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.education-card-premium__icon,
+.company-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  color: #a9cbff;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, #285ccb, #7035c6);
+  box-shadow: 0 10px 24px rgba(48, 104, 255, 0.26);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(79, 222, 160, 0.25);
+  border-radius: 99px;
+  color: #91efc4;
+  background: rgba(38, 167, 109, 0.1);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-badge span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #59e89e;
+  box-shadow: 0 0 12px #59e89e;
+}
+
+.education-card-premium__content {
+  position: relative;
+  z-index: 1;
+  margin-top: 34px;
+}
+
+.card-label {
+  color: #85a9ff;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.education-card-premium h3,
+.experience-card h3 {
+  margin: 10px 0 8px;
+  color: var(--text-main);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.education-card-premium__content p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.education-card-premium__footer {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.education-card-premium__footer span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a2bc;
+  font-size: 0.78rem;
+}
+
+.education-card-premium__footer strong {
+  color: white;
+  font-size: 1rem;
+}
+
+.gpa-box {
+  min-width: 120px;
+  padding: 12px 17px;
+  border: 1px solid rgba(93, 129, 255, 0.22);
+  border-radius: 13px;
+  background: rgba(52, 78, 138, 0.18);
+}
+
+.gpa-box strong {
+  color: #82aaff;
+  font-size: 1.28rem;
+}
+
+.gpa-box small {
+  color: #90a0bc;
+  font-size: 0.73rem;
+}
+
+/* Experience */
+.experience-timeline {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+}
+
+.experience-timeline__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 23px;
+  width: 2px;
+  background: linear-gradient(#4183ff, #8c4bff, transparent);
+}
+
+.experience-item {
+  position: relative;
+  padding-left: 74px;
+}
+
+.experience-item__marker {
+  position: absolute;
+  top: 32px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(93, 136, 255, 0.5);
+  border-radius: 50%;
+  background: #1c2940;
+}
+
+.experience-item__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #66a1ff;
+  box-shadow: 0 0 17px #4285ff;
+}
+
+.experience-card {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(16, 25, 43, 0.82);
+  box-shadow: 0 20px 46px rgba(4, 7, 15, 0.18);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.experience-card:hover {
+  transform: translateX(8px);
+  border-color: rgba(135, 87, 255, 0.5);
+}
+
+.experience-date {
+  color: #a6b5d3;
+  font-size: 0.82rem;
+}
+
+.experience-date i {
+  margin-right: 6px;
+  color: #8d5dff;
+}
+
+.experience-role {
+  margin: 0;
+  color: #9a6dff;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.experience-description {
+  max-width: 600px;
+  margin: 17px 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.experience-tags span {
+  padding: 7px 12px;
+  border: 1px solid rgba(81, 132, 255, 0.2);
+  border-radius: 99px;
+  color: #9fc0ff;
+  background: rgba(50, 93, 176, 0.15);
+  font-size: 0.78rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .education,
+  .experience {
+    padding: 75px 0;
+  }
+
+  .education-card-premium,
+  .experience-card {
+    padding: 23px;
+  }
+
+  .education-card-premium__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .experience-item {
+    padding-left: 53px;
+  }
+
+  .experience-timeline__line {
+    left: 17px;
+  }
+
+  .experience-item__marker {
+    left: 4px;
+  }
+
+  .experience-card:hover {
+    transform: translateY(-6px);
+  }
+}
+/* ================= WHAT PEOPLE SAY ================= */
+.voices {
+  --voice-blue: #4388ff;
+  --voice-purple: #a35dff;
+  --voice-cyan: #37d5e9;
+  position: relative;
+  overflow: hidden;
+  padding: 115px 0;
+  background:
+    linear-gradient(180deg, #1e2a3b 0%, #111a2d 100%);
+      display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.voices *,
+.voices *::before,
+.voices *::after {
+  box-sizing: border-box;
+}
+
+.voices__light {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.17;
+  pointer-events: none;
+}
+
+.voices__light--blue {
+  top: 70px;
+  left: -190px;
+  background: #2e75ff;
+}
+
+.voices__light--purple {
+  right: -170px;
+  bottom: -170px;
+  background: #934cff;
+}
+
+.voices__heading {
+  position: relative;
+  z-index: 1;
+  max-width: 6500px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.voices__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9fbfff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.voices__eyebrow i {
+  color: #bd8aff;
+}
+
+.voices__heading h2 {
+  margin: 13px 0;
+  color: #f7f9ff;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.1;
+}
+
+.voices__heading h2 span {
+  background: linear-gradient(90deg, #4388ff, #b05fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.voices__heading p {
+  margin: auto;
+  color: #aebbd1;
+  line-height: 1.8;
+}
+
+.voices__slider {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: auto;
+}
+
+.voices__frame {
+  overflow: hidden;
+  padding: 12px;
+  margin: -12px;
+}
+
+.voices__rail {
+  display: flex;
+  width: 100%;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Each slide */
+.voice-card {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  min-height: 365px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 167, 220, 0.17);
+  border-radius: 24px;
+  background: rgba(12, 20, 35, 0.85);
+  box-shadow: 0 25px 55px rgba(2, 8, 20, 0.28);
+}
+
+/* Left decorative panel */
+.voice-card__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 29px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(105, 161, 255, 0.5), transparent 24%),
+    linear-gradient(145deg, #2153aa, #162a56);
+}
+
+.voice-card__side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(255,255,255,0.55) 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+.voice-card__side--purple {
+  background:
+    radial-gradient(circle at 30% 28%, rgba(210, 143, 255, 0.52), transparent 24%),
+    linear-gradient(145deg, #6632a5, #30164f);
+}
+
+.voice-card__side--cyan {
+  background:
+    radial-gradient(circle at 30% 28%, rgba(91, 240, 250, 0.5), transparent 24%),
+    linear-gradient(145deg, #126f92, #102b50);
+}
+
+.voice-card__number,
+.voice-card__quote-icon,
+.voice-card__rating {
+  position: relative;
+  z-index: 1;
+}
+
+.voice-card__number {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.voice-card__quote-icon {
+  display: grid;
+  place-items: center;
+  width: 59px;
+  height: 59px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 18px;
+  color: white;
+  background: rgba(255,255,255,0.12);
+  font-size: 1.3rem;
+  box-shadow: 0 13px 25px rgba(0,0,0,0.15);
+}
+
+.voice-card__rating span {
+  display: block;
+  margin-bottom: 6px;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.voice-card__rating div {
+  display: flex;
+  gap: 3px;
+  color: #ffc75d;
+  font-size: 0.7rem;
+}
+
+/* Right content panel */
+.voice-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 50px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(66, 129, 255, 0.11), transparent 29%),
+    linear-gradient(135deg, rgba(30, 42, 61, 0.94), rgba(11, 18, 33, 0.98));
+}
+
+.voice-card__label {
+  width: fit-content;
+  padding: 7px 11px;
+  border: 1px solid rgba(85, 146, 255, 0.25);
+  border-radius: 99px;
+  color: #a8c8ff;
+  background: rgba(57, 111, 214, 0.12);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.voice-card__label--purple {
+  color: #debaff;
+  border-color: rgba(180, 104, 255, 0.25);
+  background: rgba(145, 75, 224, 0.14);
+}
+
+.voice-card__label--cyan {
+  color: #a9f4ff;
+  border-color: rgba(58, 217, 238, 0.25);
+  background: rgba(44, 158, 183, 0.14);
+}
+
+.voice-card blockquote {
+  margin: 23px 0 30px;
+  color: #e7edf9;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.voice-card__person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(145, 169, 212, 0.15);
+}
+
+.voice-avatar {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.voice-avatar--blue {
+  background: linear-gradient(135deg, #347cff, #66bbff);
+}
+
+.voice-avatar--purple {
+  background: linear-gradient(135deg, #813de0, #ca77ff);
+}
+
+.voice-avatar--cyan {
+  background: linear-gradient(135deg, #0b91af, #44dfeb);
+}
+
+.voice-card__person h3 {
+  margin: 0 0 4px;
+  color: #f7f9ff;
+  font-size: 0.93rem;
+}
+
+.voice-card__person p {
+  margin: 0;
+  color: #9eacc5;
+  font-size: 0.78rem;
+}
+
+.voice-card__verified {
+  margin-left: auto;
+  color: #5c9aff;
+  font-size: 1rem;
+}
+
+/* Navigation */
+.voices__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 35px;
+}
+
+.voices__arrow {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(116, 151, 255, 0.32);
+  border-radius: 50%;
+  color: #d9e5ff;
+  background: rgba(26, 41, 66, 0.74);
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: 0.3s ease;
+}
+
+.voices__arrow:hover {
+  border-color: transparent;
+  color: white;
+  background: linear-gradient(135deg, #387fff, #9954f0);
+  box-shadow: 0 10px 25px rgba(70, 109, 255, 0.37);
+  transform: translateY(-3px);
+}
+
+.voices__dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.voices__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #52627d;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.voices__dot:hover {
+  background: #a3c2ff;
+}
+
+.voices__dot.is-active {
+  width: 34px;
+  background: linear-gradient(90deg, #4388ff, #a35dff);
+  box-shadow: 0 0 14px rgba(100, 132, 255, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .voices {
+    padding: 78px 0;
+  }
+
+  .voice-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .voice-card__side {
+    min-height: 150px;
+    padding: 22px;
+  }
+
+  .voice-card__quote-icon {
+    position: absolute;
+    top: 45px;
+    right: 24px;
+  }
+
+  .voice-card__rating {
+    margin-top: auto;
+  }
+
+  .voice-card__content {
+    padding: 29px 23px;
+  }
+
+  .voice-card blockquote {
+    font-size: 1rem;
+  }
+}
+/* ==================== MY SERVICES ==================== */
+.nova-services {
+  --nova-blue: #4388ff;
+  --nova-purple: #a35dff;
+  --nova-cyan: #36d6e9;
+  position: relative;
+  overflow: hidden;
+  padding: 115px 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(62, 112, 255, 0.11), transparent 30%),
+    #0f1829;
+      display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nova-services *,
+.nova-services *::before,
+.nova-services *::after {
+  box-sizing: border-box;
+}
+
+.nova-services__glow {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.nova-services__glow--one {
+  top: 180px;
+  left: -220px;
+  background: #2d72f8;
+}
+
+.nova-services__glow--two {
+  right: -220px;
+  bottom: -190px;
+  background: #914cff;
+}
+
+.nova-services__heading {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.nova-services__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9cbcff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nova-services__eyebrow i {
+  color: #bd8aff;
+}
+
+.nova-services__heading h2 {
+  margin: 13px 0;
+  color: #f8faff;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.1;
+}
+
+.nova-services__heading h2 span {
+  background: linear-gradient(90deg, #4388ff, #b15fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nova-services__heading p {
+  margin: 0;
+  color: #adbbd1;
+  line-height: 1.8;
+}
+
+/* Cards Grid */
+.nova-services__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+/* Service Card */
+.nova-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 405px;
+  overflow: hidden;
+  padding: 31px;
+  border: 1px solid rgba(147, 173, 220, 0.15);
+  border-radius: 23px;
+  background:
+    linear-gradient(145deg, rgba(33, 48, 70, 0.94), rgba(12, 20, 35, 0.98));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+  transition: transform 0.38s ease, border-color 0.38s ease, box-shadow 0.38s ease;
+}
+
+.nova-service-card::before {
+  content: "";
+  position: absolute;
+  top: -115px;
+  right: -110px;
+  width: 255px;
+  height: 255px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(64, 129, 255, 0.22), transparent 68%);
+  transition: transform 0.5s ease;
+}
+
+.nova-service-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #347cff, #8d55ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.nova-service-card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(85, 137, 255, 0.55);
+  box-shadow: 0 27px 58px rgba(22, 70, 190, 0.2);
+}
+
+.nova-service-card:hover::before {
+  transform: scale(1.3);
+}
+
+.nova-service-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Color variations */
+.nova-service-card--purple::before {
+  background: radial-gradient(circle, rgba(176, 91, 255, 0.25), transparent 68%);
+}
+
+.nova-service-card--purple:hover {
+  border-color: rgba(174, 99, 255, 0.58);
+  box-shadow: 0 27px 58px rgba(118, 47, 205, 0.18);
+}
+
+.nova-service-card--purple::after {
+  background: linear-gradient(90deg, #8848db, #cc75ff);
+}
+
+.nova-service-card--cyan::before {
+  background: radial-gradient(circle, rgba(48, 218, 239, 0.22), transparent 68%);
+}
+
+.nova-service-card--cyan:hover {
+  border-color: rgba(53, 217, 235, 0.55);
+  box-shadow: 0 27px 58px rgba(18, 168, 185, 0.16);
+}
+
+.nova-service-card--cyan::after {
+  background: linear-gradient(90deg, #159bb5, #41e3ed);
+}
+
+.nova-service-card__number {
+  position: absolute;
+  top: 28px;
+  right: 29px;
+  color: rgba(192, 207, 238, 0.35);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.nova-service-card__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 59px;
+  height: 59px;
+  margin-bottom: 31px;
+  border: 1px solid rgba(88, 145, 255, 0.22);
+  border-radius: 18px;
+  color: #a9c9ff;
+  background: rgba(43, 100, 200, 0.15);
+  font-size: 1.35rem;
+  box-shadow: 0 12px 24px rgba(11, 48, 123, 0.14);
+}
+
+.nova-service-card--purple .nova-service-card__icon {
+  color: #dfbdff;
+  border-color: rgba(187, 107, 255, 0.23);
+  background: rgba(142, 67, 221, 0.16);
+}
+
+.nova-service-card--cyan .nova-service-card__icon {
+  color: #b4f9ff;
+  border-color: rgba(52, 218, 238, 0.25);
+  background: rgba(23, 153, 173, 0.15);
+}
+
+.nova-service-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 13px;
+  color: #f6f8ff;
+  font-size: 1.4rem;
+}
+
+.nova-service-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #a9b8d0;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.nova-service-card__tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.nova-service-card__tags span {
+  padding: 6px 10px;
+  border: 1px solid rgba(111, 147, 218, 0.17);
+  border-radius: 8px;
+  color: #b7c9e9;
+  background: rgba(76, 95, 135, 0.12);
+  font-size: 0.69rem;
+  font-weight: 600;
+}
+
+.nova-service-card__link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  color: #96bcff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.nova-service-card__link:hover {
+  gap: 14px;
+  color: white;
+}
+
+/* Bottom CTA */
+.nova-services__statement {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  max-width: 760px;
+  margin: 48px auto 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(131, 158, 211, 0.15);
+  border-radius: 17px;
+  background: rgba(15, 26, 46, 0.62);
+}
+
+.nova-services__statement-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: #ffc665;
+  background: rgba(255, 179, 51, 0.12);
+}
+
+.nova-services__statement p {
+  flex: 1;
+  margin: 0;
+  color: #b9c5d8;
+  font-size: 0.89rem;
+}
+
+.nova-services__statement strong {
+  color: #f3f6ff;
+}
+
+.nova-services__statement a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9dbdff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nova-services__statement a:hover {
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nova-services__grid {
+    grid-template-columns: 1fr;
+    max-width: 590px;
+    margin: auto;
+  }
+
+  .nova-service-card {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 580px) {
+  .nova-services {
+    padding: 78px 0;
+  }
+
+  .nova-service-card {
+    padding: 25px;
+  }
+
+  .nova-services__statement {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .nova-services__statement p {
+    min-width: calc(100% - 60px);
+  }
+
+  .nova-services__statement a {
+    width: 100%;
+    margin-left: 59px;
+  }
+}
+
+
+/* ==================== CINEMATIC HERO ==================== */
+.aurora-hero {
+  --hero-blue: #4388ff;
+  --hero-purple: #a560ff;
+  --hero-ink: #0b1220;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f5f7ff;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(65, 104, 230, 0.17), transparent 26%),
+    radial-gradient(circle at 20% 85%, rgba(123, 70, 214, 0.13), transparent 28%),
+    #0d1728;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background lines */
+.aurora-hero__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 166, 225, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 166, 225, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 87%);
+}
+
+.aurora-hero__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.aurora-hero__glow--one {
+  top: 140px;
+  right: -120px;
+  width: 450px;
+  height: 450px;
+  opacity: 0.19;
+  background: #326fff;
+}
+
+.aurora-hero__glow--two {
+  bottom: -170px;
+  left: -120px;
+  width: 390px;
+  height: 390px;
+  opacity: 0.16;
+  background: #934dff;
+}
+
+.aurora-hero__container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  flex: 1;
+  gap: 50px;
+  width: 100%;
+  padding-top: 135px;
+  padding-bottom: 120px;
+}
+
+/* Left content */
+.aurora-hero__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(85, 226, 161, 0.23);
+  border-radius: 99px;
+  color: #a5efc8;
+  background: rgba(40, 170, 111, 0.09);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.aurora-hero__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #57e69c;
+  box-shadow: 0 0 0 0 rgba(87, 230, 156, 0.7);
+  animation: heroPulse 1.8s infinite;
+}
+
+@keyframes heroPulse {
+  70% {
+    box-shadow: 0 0 0 9px rgba(87, 230, 156, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(87, 230, 156, 0);
+  }
+}
+
+.aurora-hero__intro {
+  margin: 27px 0 11px;
+  color: #94b8fe;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.aurora-hero h1 {
+  margin: 0;
+  color: #f8faff;
+  font-size: clamp(3.8rem, 7vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.91;
+  letter-spacing: -0.075em;
+}
+
+.aurora-hero h1 span {
+  background: linear-gradient(100deg, #4b8eff, #ba6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aurora-hero__role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.aurora-hero__role-line {
+  width: 35px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #498dff, #a25dff);
+}
+
+.aurora-hero__role p {
+  margin: 0;
+  color: #c4d1e9;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+}
+
+.aurora-hero__role b {
+  color: #9d6cff;
+}
+
+.aurora-hero__description {
+  max-width: 535px;
+  margin: 22px 0 31px;
+  color: #aab8d0;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.aurora-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.aurora-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 156px;
+  padding: 14px 19px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.aurora-btn--primary {
+  color: white;
+  background: linear-gradient(135deg, #397eee, #8c53e4);
+  box-shadow: 0 12px 26px rgba(71, 101, 232, 0.33);
+}
+
+.aurora-btn--primary:hover {
+  color: white;
+  box-shadow: 0 15px 32px rgba(109, 84, 236, 0.5);
+  transform: translateY(-3px);
+}
+
+.aurora-btn--secondary {
+  border: 1px solid rgba(146, 175, 232, 0.25);
+  color: #d7e4ff;
+  background: rgba(61, 78, 112, 0.2);
+}
+
+.aurora-btn--secondary:hover {
+  border-color: rgba(120, 157, 255, 0.57);
+  color: white;
+  background: rgba(76, 109, 181, 0.2);
+  transform: translateY(-3px);
+}
+
+.aurora-hero__socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 37px;
+}
+
+.aurora-hero__socials > span {
+  color: #8090ae;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.aurora-hero__socials > div {
+  width: 35px;
+  height: 1px;
+  background: rgba(151, 177, 226, 0.3);
+}
+
+.aurora-hero__socials a {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(126, 157, 215, 0.17);
+  border-radius: 8px;
+  color: #a9b9d3;
+  background: rgba(46, 61, 89, 0.2);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.aurora-hero__socials a:hover {
+  border-color: transparent;
+  color: white;
+  background: linear-gradient(135deg, #397eee, #8c53e4);
+  transform: translateY(-3px);
+}
+
+/* Right image side */
+.aurora-hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 550px;
+}
+
+.aurora-hero__photo-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(28vw, 365px);
+  min-width: 290px;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border: 1px solid rgba(159, 188, 246, 0.26);
+  border-radius: 190px 190px 32px 32px;
+  background: #17263d;
+  box-shadow:
+    0 0 0 10px rgba(88, 129, 210, 0.06),
+    0 27px 65px rgba(0, 0, 0, 0.35);
+}
+
+.aurora-hero__photo-light {
+  position: absolute;
+  z-index: 1;
+  top: -30px;
+  right: -10px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(35px);
+  opacity: 0.5;
+  background: #5e90ff;
+}
+
+.aurora-hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88) contrast(1.08);
+  transition: transform 0.8s ease;
+}
+
+.aurora-hero__photo-wrap:hover .aurora-hero__photo {
+  transform: scale(1.06);
+}
+
+.aurora-hero__photo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 14, 28, 0) 40%,
+    rgba(7, 13, 27, 0.74) 100%
+  );
+  pointer-events: none;
+}
+
+.aurora-hero__orbit {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(119, 161, 255, 0.17);
+  border-radius: 50%;
+}
+
+.aurora-hero__orbit--outer {
+  width: 510px;
+  height: 510px;
+  border-style: dashed;
+  animation: heroSpin 27s linear infinite;
+}
+
+.aurora-hero__orbit--inner {
+  width: 430px;
+  height: 430px;
+  border-color: rgba(187, 112, 255, 0.19);
+  transform: rotateX(68deg) rotateZ(15deg);
+}
+
+@keyframes heroSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aurora-hero__orbit-icon {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(159, 190, 244, 0.25);
+  border-radius: 16px;
+  color: #b9d4ff;
+  background: rgba(19, 32, 55, 0.82);
+  box-shadow: 0 13px 28px rgba(0, 0, 0, 0.23);
+  backdrop-filter: blur(12px);
+  animation: heroFloat 4s ease-in-out infinite;
+}
+
+.aurora-hero__orbit-icon--flutter {
+  top: 52px;
+  left: 6%;
+  color: #7dd5ff;
+}
+
+.aurora-hero__orbit-icon--code {
+  right: 2%;
+  bottom: 90px;
+  color: #d0a5ff;
+  animation-delay: 1.4s;
+}
+
+@keyframes heroFloat {
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+/* Small info cards */
+.aurora-hero__badge {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid rgba(151, 178, 230, 0.2);
+  border-radius: 13px;
+  background: rgba(21, 34, 57, 0.83);
+  box-shadow: 0 13px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(13px);
+}
+
+.aurora-hero__badge i {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  color: #8fc0ff;
+  background: rgba(50, 113, 225, 0.18);
+  font-size: 0.75rem;
+}
+
+.aurora-hero__badge strong,
+.aurora-hero__badge span {
+  display: block;
+}
+
+.aurora-hero__badge strong {
+  color: #f3f6ff;
+  font-size: 0.78rem;
+}
+
+.aurora-hero__badge span {
+  margin-top: 3px;
+  color: #9aaac7;
+  font-size: 0.65rem;
+}
+
+.aurora-hero__badge--experience {
+  top: 26%;
+  right: -4%;
+}
+
+.aurora-hero__badge--location {
+  bottom: 17%;
+  left: -4%;
+}
+
+.aurora-hero__mini-card {
+  position: absolute;
+  z-index: 4;
+  right: 1%;
+  bottom: 2%;
+  width: 155px;
+  padding: 15px;
+  border: 1px solid rgba(174, 112, 255, 0.26);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(173, 85, 255, 0.3), transparent 48%),
+    rgba(28, 24, 62, 0.85);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.19);
+  backdrop-filter: blur(12px);
+}
+
+.aurora-hero__mini-card-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c5a3ff;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.aurora-hero__mini-card strong {
+  display: block;
+  color: #f9f6ff;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.aurora-hero__mini-card i {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  color: #d5b8ff;
+  font-size: 0.75rem;
+}
+
+/* Footer statistics */
+.aurora-hero__footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(140, 168, 221, 0.11);
+  background: rgba(6, 14, 28, 0.23);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.aurora-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.3fr;
+  align-items: center;
+  min-height: 115px;
+}
+
+.aurora-stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 55px;
+  padding: 0 25px;
+  border-right: 1px solid rgba(142, 168, 218, 0.12);
+}
+
+.aurora-stat:first-child {
+  padding-left: 0;
+}
+
+.aurora-stat strong {
+  color: #edf4ff;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.aurora-stat strong span {
+  color: #8d60ff;
+}
+
+.aurora-stat p {
+  margin: 0;
+  color: #96a6c2;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.aurora-hero__tech {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-left: 26px;
+}
+
+.aurora-hero__tech > span {
+  color: #8392ac;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.aurora-hero__tech-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.aurora-hero__tech-icons i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(130, 160, 216, 0.17);
+  border-radius: 8px;
+  color: #a9c3f5;
+  background: rgba(55, 72, 102, 0.22);
+  font-size: 0.77rem;
+}
+
+/* Scroll label */
+.aurora-hero__scroll {
+  position: absolute;
+  z-index: 4;
+  right: 35px;
+  bottom: 135px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8fa0bd;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transform: rotate(90deg);
+  transform-origin: right;
+}
+
+.aurora-hero__scroll i {
+  color: #9e70ff;
+  animation: scrollArrow 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollArrow {
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .aurora-hero__container {
+    grid-template-columns: 1fr;
+    padding-top: 145px;
+    text-align: center;
+  }
+
+  .aurora-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .aurora-hero__description {
+    max-width: 620px;
+  }
+
+  .aurora-hero__visual {
+    min-height: 510px;
+    margin-top: -10px;
+  }
+
+  .aurora-hero__stats {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 20px 0;
+  }
+
+  .aurora-hero__tech {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: 19px;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(142, 168, 218, 0.12);
+  }
+
+  .aurora-hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .aurora-hero__container {
+    padding-top: 125px;
+    padding-bottom: 72px;
+  }
+
+  .aurora-hero h1 {
+    font-size: 3.9rem;
+  }
+
+  .aurora-hero__buttons {
+    width: 100%;
+  }
+
+  .aurora-btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .aurora-hero__visual {
+    min-height: 420px;
+  }
+
+  .aurora-hero__photo-wrap {
+    width: 245px;
+    min-width: 0;
+  }
+
+  .aurora-hero__orbit--outer {
+    width: 350px;
+    height: 350px;
+  }
+
+  .aurora-hero__orbit--inner {
+    width: 300px;
+    height: 300px;
+  }
+
+  .aurora-hero__badge--experience {
+    top: 14%;
+    right: 0;
+  }
+
+  .aurora-hero__badge--location {
+    bottom: 10%;
+    left: 0;
+  }
+
+  .aurora-hero__mini-card {
+    display: none;
+  }
+
+  .aurora-hero__orbit-icon--flutter {
+    left: 0;
+  }
+
+  .aurora-hero__orbit-icon--code {
+    right: 0;
+    bottom: 10%;
+  }
+
+  .aurora-hero__stats {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  .aurora-stat {
+    justify-content: center;
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(142, 168, 218, 0.1);
+  }
+
+  .aurora-stat:first-child {
+    padding-left: 16px;
+  }
+
+  .aurora-hero__tech {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .aurora-hero__socials > span,
+  .aurora-hero__socials > div {
+    display: none;
+  }
+} 
+
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Enhanced Dark/Light mode toggle -->
+    <!-- <button id="darkModeToggle" class="fixed top-6 right-6 z-50 dark-mode-toggle bg-gray-200 dark:bg-gray-700 rounded-full p-3 shadow-lg hover:shadow-xl transition-all">
+        <div class="theme-toggle-icon">
+            <svg class="sun w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+            </svg>
+            <svg class="moon w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+        </div>
+    </button> -->
+
+    <!-- Enhanced Navigation -->
+    <!-- ==================== PREMIUM NAVBAR ==================== -->
+<!-- ==================== PREMIUM NAVBAR ==================== -->
+<nav class="portfolio-nav" id="portfolioNav">
+  <div class="portfolio-nav__inner">
+
+    <a href="#home" class="portfolio-nav__brand">
+      <span class="portfolio-nav__brand-dot"></span>
+      Portfolio
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="portfolio-nav__desktop">
+      <a href="#home" class="portfolio-nav__link is-active">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+      </a>
+
+      <a href="#about" class="portfolio-nav__link">
+        <i class="fa-solid fa-user"></i><span>About</span>
+      </a>
+
+      <a href="#skills" class="portfolio-nav__link">
+        <i class="fa-solid fa-code"></i><span>Skills</span>
+      </a>
+
+      <a href="#education" class="portfolio-nav__link">
+        <i class="fa-solid fa-graduation-cap"></i><span>Education</span>
+      </a>
+
+      <a href="#experience" class="portfolio-nav__link">
+        <i class="fa-solid fa-briefcase"></i><span>Experience</span>
+      </a>
+
+      <a href="#services" class="portfolio-nav__link">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Services</span>
+      </a>
+
+      <a href="#projects" class="portfolio-nav__link">
+        <i class="fa-solid fa-layer-group"></i><span>Projects</span>
+      </a>
+
+      <a href="#testimonials" class="portfolio-nav__link">
+        <i class="fa-solid fa-heart"></i><span>Reviews</span>
+      </a>
+
+      <a href="#articles" class="portfolio-nav__link">
+        <i class="fa-solid fa-pen-nib"></i><span>Articles</span>
+      </a>
+    </div>
+
+    <div class="portfolio-nav__actions">
+      <a href="#contact" class="portfolio-nav__contact">
+        Let’s Talk <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+
+      <!-- Mobile button -->
+      <button
+        type="button"
+        class="portfolio-nav__menu-btn"
+        id="mobileMenuButton"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div class="portfolio-nav__mobile" id="mobileMenu">
+    <div class="portfolio-nav__mobile-grid">
+      <a href="#home" class="portfolio-nav__mobile-link is-active">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+
+      <a href="#about" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-user"></i> About
+      </a>
+
+      <a href="#skills" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-code"></i> Skills
+      </a>
+
+      <a href="#education" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-graduation-cap"></i> Education
+      </a>
+
+      <a href="#experience" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-briefcase"></i> Experience
+      </a>
+
+      <a href="#services" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Services
+      </a>
+
+      <a href="#projects" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-layer-group"></i> Projects
+      </a>
+
+      <a href="#testimonials" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-heart"></i> Reviews
+      </a>
+
+      <a href="#articles" class="portfolio-nav__mobile-link">
+        <i class="fa-solid fa-pen-nib"></i> Articles
+      </a>
+
+      <a href="#contact" class="portfolio-nav__mobile-link mobile-contact">
+        <i class="fa-solid fa-paper-plane"></i> Contact
+      </a>
+    </div>
+  </div>
+</nav>
+    <!-- Enhanced Hero Section -->
+    <!-- ==================== CINEMATIC HERO ==================== -->
+<section class="aurora-hero" id="home">
+  <div class="aurora-hero__grid"></div>
+  <div class="aurora-hero__glow aurora-hero__glow--one"></div>
+  <div class="aurora-hero__glow aurora-hero__glow--two"></div>
+
+  <div class="aurora-hero__container container">
+    <!-- Left side -->
+    <div class="aurora-hero__content">
+      <!-- <div class="aurora-hero__availability">
+        <span class="aurora-hero__pulse"></span>
+        متاحة لفرص جديدة
+      </div> -->
+
+      <p class="aurora-hero__intro">HELLO, I'M</p>
+
+      <h1>
+        Esraa<br />
+        <span>Eid.</span>
+      </h1>
+
+      <div class="aurora-hero__role">
+        <span class="aurora-hero__role-line"></span>
+        <p>Flutter Developer <b>&</b> Junior Developer</p>
+      </div>
+
+      <p class="aurora-hero__description">
+        Junior Flutter Developer with a strong foundation in Dart and mobile app development. Skilled in building responsive UIs, integrating RESTful APIs, and managing state using Provider. Eager to contribute to a collaborative team while continuously improving my coding skills.
+      </p>
+
+      <div class="aurora-hero__buttons">
+        <a href="#projects" class="aurora-btn aurora-btn--primary">
+          Explore My Work
+          <i class="fa-solid fa-arrow-down"></i>
+        </a>
+
+        <a href="#contact" class="aurora-btn aurora-btn--secondary">
+          <i class="fa-solid fa-paper-plane"></i>
+          Let’s Talk
+        </a>
+      </div>
+
+      <div class="aurora-hero__socials">
+        <span>FOLLOW ME</span>
+        <div></div>
+
+        <a href="https://github.com/esraaeid8" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/esraa-eid8" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1HLDqhpvWt/" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right side -->
+    <div class="aurora-hero__visual">
+      <div class="aurora-hero__orbit aurora-hero__orbit--outer"></div>
+      <div class="aurora-hero__orbit aurora-hero__orbit--inner"></div>
+
+      <div class="aurora-hero__orbit-icon aurora-hero__orbit-icon--flutter">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+
+      <div class="aurora-hero__orbit-icon aurora-hero__orbit-icon--code">
+        <i class="fa-solid fa-code"></i>
+      </div>
+
+      <div class="aurora-hero__photo-wrap">
+        <div class="aurora-hero__photo-light"></div>
+
+        <img
+          src="assits/profile.jpeg"
+          alt="Esraa Eid - Flutter Developer"
+          class="aurora-hero__photo"
+        />
+
+        <div class="aurora-hero__photo-shade"></div>
+      </div>
+
+      <div class="aurora-hero__badge aurora-hero__badge--experience">
+        <i class="fa-solid fa-bolt"></i>
+        <div>
+          <strong>Creative</strong>
+          <span>Problem Solver</span>
+        </div>
+      </div>
+
+      <div class="aurora-hero__badge aurora-hero__badge--location">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <strong>Egypt</strong>
+          <span>Working Worldwide</span>
+        </div>
+      </div>
+
+      <div class="aurora-hero__mini-card">
+        <span class="aurora-hero__mini-card-label">CURRENT FOCUS</span>
+        <strong>Building<br />Beautiful Apps.</strong>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom stats -->
+  
+  <a href="#about" class="aurora-hero__scroll">
+    <span>SCROLL TO DISCOVER</span>
+    <i class="fa-solid fa-arrow-down"></i>
+  </a>
+</section>
+
+<div class="aurora-hero__footer">
+    <div class="container aurora-hero__stats">
+      <div class="aurora-stat">
+        <strong>01<span>+</span></strong>
+        <p>Year Learning<br />& Building</p>
+      </div>
+
+      <div class="aurora-stat">
+        <strong>10<span>+</span></strong>
+        <p>Projects<br />Completed</p>
+      </div>
+
+      <div class="aurora-stat">
+        <strong>04<span>+</span></strong>
+        <p>Core Skills<br />Growing Daily</p>
+      </div>
+
+      <div class="aurora-hero__tech">
+        <span>POWERED BY</span>
+        <div class="aurora-hero__tech-icons">
+          <i class="fa-brands fa-flutter"></i>
+          <i class="fa-brands fa-js"></i>
+          <i class="fa-brands fa-figma"></i>
+          <i class="fa-brands fa-github"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-12 gradient-text wow fadeIn">About Me</h2>
+    
+    <div class="flex flex-col md:flex-row items-center gap-8 lg:gap-12 about-content">
+      <div class="md:w-1/3 flex justify-center about-image wow fadeInLeft">
+        <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+          <div class="absolute inset-0 bg-blue-400 rounded-2xl opacity-20 blur-xl -rotate-6"></div>
+          <img src="assits/profile.jpeg" 
+               alt="About me" 
+               class="relative z-10 w-full h-full object-cover rounded-2xl border-4 border-white/20">
+        </div>
+      </div>
+      
+      <div class="md:w-2/3 about-text wow fadeInRight">
+        <h3 class="text-2xl font-semibold mb-4">Who I Am</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+          Junior Flutter Developer with a strong foundation in mobile app development. Over the past year, I've worked on personal and freelance projects that helped me master the core concepts of Flutter and Dart.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+          I love turning ideas into real apps that are smooth, simple, and user-friendly.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+          I'm always learning and staying up to date with the latest in mobile development.
+        </p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8">
+          <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-3">
+              <div class="bg-blue-100 dark:bg-blue-900 p-2 rounded-lg mr-4">
+                <i class="fas fa-code text-blue-600 dark:text-blue-400"></i>
+              </div>
+              <h4 class="font-semibold">Flutter Development</h4>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm">
+              Skilled in Dart, state management with Provider, and building responsive, performant mobile apps.
+            </p>
+          </div>
+          
+          <div class="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-3">
+              <div class="bg-purple-100 dark:bg-purple-900 p-2 rounded-lg mr-4">
+                <i class="fas fa-mobile-alt text-purple-600 dark:text-purple-400"></i>
+              </div>
+              <h4 class="font-semibold">Mobile UI/UX</h4>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm">
+              Focused on creating smooth, simple, and user-friendly app experiences.
+            </p>
+          </div>
+        </div>
+        
+        <!-- <a href="#" class="btn-press-effect inline-flex items-center text-blue-600 dark:text-blue-400 font-medium px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 transition">
+          Download CV <i class="fas fa-download ml-2"></i>
+        </a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ==================== EDUCATION ==================== -->
+<section class="section education" id="education">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="section-kicker">
+        <i class="fas fa-graduation-cap"></i> Academic journey
+      </span>
+      <h2 class="section__title">
+        My <span class="gradient-text">Education</span>
+      </h2>
+      <p>Building a strong foundation in computer science and modern technology.</p>
+    </div>
+
+    <article class="education-card-premium hover-card fade-up">
+      <div class="education-card-premium__glow"></div>
+
+      <div class="education-card-premium__top">
+        <div class="education-card-premium__icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <span class="status-badge">
+          <span></span> In Progress
+        </span>
+      </div>
+
+      <div class="education-card-premium__content">
+        <span class="card-label">2023 — Present</span>
+        <h3>Faculty of Computers and Information</h3>
+        <p>El-Sahehyah El-Gadida University</p>
+      </div>
+
+      <div class="education-card-premium__footer">
+        <div>
+          <span>Current Level</span>
+          <strong>3rd Year</strong>
+        </div>
+
+        <div class="gpa-box">
+          <span>GPA</span>
+          <strong>3.7 <small>/ 4.0</small></strong>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<section class="section experience" id="experience">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <span class="section-kicker">
+        <i class="fas fa-briefcase"></i> Professional path
+      </span>
+      <h2 class="section__title">
+        My <span class="gradient-text">Experience</span>
+      </h2>
+      <p>Learning, building, and growing through practical real-world experience.</p>
+    </div>
+
+    <div class="experience-timeline">
+      <div class="experience-timeline__line"></div>
+
+      <article class="experience-item fade-up">
+        <div class="experience-item__marker">
+          <div class="experience-item__dot"></div>
+        </div>
+
+        <div class="experience-card hover-card">
+          <div class="experience-card__header">
+            <div class="company-icon">
+              <i class="fas fa-mobile-screen-button"></i>
+            </div>
+
+            <span class="experience-date">
+              <i class="far fa-calendar"></i> 2026 — Present
+            </span>
+          </div>
+
+          <span class="card-label">Training Experience</span>
+          <h3>National Telecommunication Institute</h3>
+          <p class="experience-role">Flutter Trainee</p>
+
+          <p class="experience-description">
+            Developing cross-platform mobile applications, improving Flutter
+            development skills, and applying modern software engineering practices.
+          </p>
+
+          <div class="experience-tags">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Mobile Apps</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-4 gradient-text wow fadeIn">My Skills</h2>
+    <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12 wow fadeIn" data-wow-delay="0.2s">
+      Here are some of my core competencies in mobile development and programming.
+    </p>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 wow fadeIn" data-wow-delay="0.4s">
+      <!-- Technical Skills -->
+      <div class="bg-gray-50 dark:bg-gray-900 p-6 sm:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <h3 class="text-xl font-semibold mb-6 flex items-center">
+          <i class="fas fa-laptop-code mr-3 text-blue-500"></i> Technical Skills
+        </h3>
+        
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Flutter</span>
+              <span class="text-gray-500 dark:text-gray-400">88%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Dart</span>
+              <span class="text-gray-500 dark:text-gray-400">85%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-purple-600 h-2.5 rounded-full" style="width: 85%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">C++</span>
+              <span class="text-gray-500 dark:text-gray-400">95%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-green-600 h-2.5 rounded-full" style="width: 95%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Java</span>
+              <span class="text-gray-500 dark:text-gray-400">90%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-yellow-600 h-2.5 rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Kotlin</span>
+              <span class="text-gray-500 dark:text-gray-400">86%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-pink-600 h-2.5 rounded-full" style="width: 86%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Data Structures & Algorithms</span>
+              <span class="text-gray-500 dark:text-gray-400">80%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-indigo-600 h-2.5 rounded-full" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Git & GitHub</span>
+              <span class="text-gray-500 dark:text-gray-400">80%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-orange-600 h-2.5 rounded-full" style="width: 80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Professional Skills -->
+      <div class="bg-gray-50 dark:bg-gray-900 p-6 sm:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <h3 class="text-xl font-semibold mb-6 flex items-center">
+          <i class="fas fa-user-tie mr-3 text-blue-500"></i> Professional Skills
+        </h3>
+        
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Problem Solving</span>
+              <span class="text-gray-500 dark:text-gray-400">89%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-red-600 h-2.5 rounded-full" style="width: 89%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Teamwork</span>
+              <span class="text-gray-500 dark:text-gray-400">90%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-indigo-600 h-2.5 rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between mb-2">
+              <span class="font-medium">Communication Skills</span>
+              <span class="text-gray-500 dark:text-gray-400">93%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+              <div class="skill-bar bg-teal-600 h-2.5 rounded-full" style="width: 93%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tech Stack Icons -->
+    <div class="mt-12 sm:mt-16 wow fadeIn" data-wow-delay="0.6s">
+      <h3 class="text-xl font-semibold text-center mb-6 sm:mb-8">Tech Stack</h3>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-8">
+        <div class="tech-icon" data-tooltip="Flutter">
+          <i class="fab fa-flutter text-3xl sm:text-4xl text-blue-500"></i>
+        </div>
+        <div class="tech-icon" data-tooltip="Dart">
+          <i class="fas fa-code text-3xl sm:text-4xl text-purple-500"></i>
+        </div>
+        <div class="tech-icon" data-tooltip="C++">
+          <i class="fas fa-c text-3xl sm:text-4xl text-green-600"></i>
+        </div>
+        <div class="tech-icon" data-tooltip="Java">
+          <i class="fab fa-java text-3xl sm:text-4xl text-red-500"></i>
+        </div>
+        <div class="tech-icon" data-tooltip="Kotlin">
+          <i class="fas fa-k text-3xl sm:text-4xl text-pink-500"></i>
+        </div>
+        <div class="tech-icon" data-tooltip="GitHub">
+          <i class="fab fa-github text-3xl sm:text-4xl text-gray-700"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Projects Section -->
+<section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-4 gradient-text wow fadeIn">My Projects</h2>
+    <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-12 wow fadeIn" data-wow-delay="0.2s">
+      Here are some of my Flutter projects. Each one reflects my journey in mobile app development and problem-solving.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 project-grid">
+      <!-- Project 1 -->
+      <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 wow fadeInUp">
+        <div class="relative h-48 sm:h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+               alt="Task Manager App" 
+               class="w-full h-full object-cover">
+          <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transform translate-y-4 transition-all duration-300 p-4 sm:p-6">
+            <h3 class="text-white text-lg sm:text-xl font-bold mb-2">Task Manager App</h3>
+            <p class="text-gray-300 text-xs sm:text-sm text-center mb-4">
+              A Flutter app to organize daily tasks with reminders, categories, and a clean UI.
+            </p>
+            <div class="flex space-x-2">
+              <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">Flutter</span>
+              <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">Dart</span>
+              <span class="bg-purple-500 text-white text-xs px-2 py-1 rounded">Provider</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6">
+          <h3 class="text-lg sm:text-xl font-semibold mb-2">Task Manager App</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-4">
+            Helps users stay productive by managing tasks efficiently with a responsive UI.
+          </p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-medium flex items-center">
+              View Project <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 wow fadeInUp" data-wow-delay="0.2s">
+        <div class="relative h-48 sm:h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555421689-3f034debb7a6?auto=format&fit=crop&w=800&q=80" 
+               alt="Food Delivery App" 
+               class="w-full h-full object-cover">
+          <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transform translate-y-4 transition-all duration-300 p-4 sm:p-6">
+            <h3 class="text-white text-lg sm:text-xl font-bold mb-2">Food Delivery App</h3>
+            <p class="text-gray-300 text-xs sm:text-sm text-center mb-4">
+              A mobile app built with Flutter to browse restaurants, order food, and track delivery in real-time.
+            </p>
+            <div class="flex space-x-2">
+              <span class="bg-blue-400 text-white text-xs px-2 py-1 rounded">Flutter</span>
+              <span class="bg-red-500 text-white text-xs px-2 py-1 rounded">Firebase</span>
+              <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded">REST API</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6">
+          <h3 class="text-lg sm:text-xl font-semibold mb-2">Food Delivery App</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-4">
+            Provides a smooth ordering experience with real-time updates and secure payments.
+          </p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-medium flex items-center">
+              View Project <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 3 -->
+      <div class="project-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 wow fadeInUp" data-wow-delay="0.4s">
+        <div class="relative h-48 sm:h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80" 
+               alt="Chat Application" 
+               class="w-full h-full object-cover">
+          <div class="project-overlay absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 transform translate-y-4 transition-all duration-300 p-4 sm:p-6">
+            <h3 class="text-white text-lg sm:text-xl font-bold mb-2">Chat Application</h3>
+            <p class="text-gray-300 text-xs sm:text-sm text-center mb-4">
+              A real-time chat app with authentication, group chats, and media sharing built using Flutter and Firebase.
+            </p>
+            <div class="flex space-x-2">
+              <span class="bg-purple-500 text-white text-xs px-2 py-1 rounded">Flutter</span>
+              <span class="bg-green-600 text-white text-xs px-2 py-1 rounded">Firebase</span>
+              <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded">Cloud Firestore</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6">
+          <h3 class="text-lg sm:text-xl font-semibold mb-2">Chat Application</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-4">
+            Enables seamless communication with a modern UI and secure backend integration.
+          </p>
+          <div class="flex justify-between items-center">
+            <a href="#" class="text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-medium flex items-center">
+              View Project <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Articles Section -->
+<section id="articles" class="py-20 bg-white dark:bg-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-4 gradient-text wow fadeIn">My Articles</h2>
+    <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-12 wow fadeIn" data-wow-delay="0.2s">
+      Sharing knowledge and insights about Flutter, mobile development, and clean architecture.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 article-grid">
+      <!-- Article 1 -->
+      <div class="article-card bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 wow fadeInUp">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+               alt="Flutter State Management" 
+               class="w-full h-full object-cover">
+          <div class="absolute bottom-0 left-0 bg-blue-600 text-white text-xs px-2 py-1 rounded-tr-lg">
+            <i class="fas fa-clock mr-1"></i> 7 min read
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2">
+            <span>Flutter</span>
+            <span class="mx-2">•</span>
+            <span>June 12, 2026</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Understanding State Management in Flutter</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+            A deep dive into Provider, Riverpod, and Bloc, and how to choose the right solution for your app.
+          </p>
+          <a href="#" class="text-blue-600 dark:text-blue-400 text-sm font-medium flex items-center">
+            Read Article <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Article 2 -->
+      <div class="article-card bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 wow fadeInUp" data-wow-delay="0.2s">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+               alt="Flutter UI Design" 
+               class="w-full h-full object-cover">
+          <div class="absolute bottom-0 left-0 bg-purple-600 text-white text-xs px-2 py-1 rounded-tr-lg">
+            <i class="fas fa-clock mr-1"></i> 5 min read
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2">
+            <span>UI/UX</span>
+            <span class="mx-2">•</span>
+            <span>May 20, 2026</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Building Beautiful UIs with Flutter</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+            Tips and tricks for creating smooth, responsive, and user-friendly interfaces using Flutter widgets.
+          </p>
+          <a href="#" class="text-blue-600 dark:text-blue-400 text-sm font-medium flex items-center">
+            Read Article <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Article 3 -->
+      <div class="article-card bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 wow fadeInUp" data-wow-delay="0.4s">
+        <div class="relative h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+               alt="Clean Architecture in Flutter" 
+               class="w-full h-full object-cover">
+          <div class="absolute bottom-0 left-0 bg-green-600 text-white text-xs px-2 py-1 rounded-tr-lg">
+            <i class="fas fa-clock mr-1"></i> 9 min read
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-2">
+            <span>Architecture</span>
+            <span class="mx-2">•</span>
+            <span>April 5, 2026</span>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Applying Clean Architecture in Flutter Apps</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+            How to structure your Flutter projects for scalability, testability, and maintainability.
+          </p>
+          <a href="#" class="text-blue-600 dark:text-blue-400 text-sm font-medium flex items-center">
+            Read Article <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- <div class="text-center mt-12 wow fadeIn" data-wow-delay="0.6s">
+      <a href="#" class="btn-press-effect inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">
+        View All Articles <i class="fas fa-arrow-right ml-2"></i>
+      </a>
+    </div> -->
+  </div>
+</section>
+
+    
+
+
+<!-- ==================== WHAT PEOPLE SAY ==================== -->
+<!-- ==================== WHAT PEOPLE SAY ==================== -->
+<section class="voices" id="testimonials">
+  <div class="voices__light voices__light--blue"></div>
+  <div class="voices__light voices__light--purple"></div>
+
+  <div class="container">
+    <header class="voices__heading fade-up">
+      <span class="voices__eyebrow">
+        <i class="fa-solid fa-sparkles"></i>
+        Testimonials
+      </span>
+
+      <h2>
+        What People <span>Say</span>
+      </h2>
+
+      <p>
+        Feedback from people who have seen my work, commitment, and passion for development.
+      </p>
+    </header>
+
+    <div class="voices__slider fade-up">
+      <div class="voices__frame">
+        <div class="voices__rail" id="voicesRail">
+
+          <!-- Slide 1 -->
+          <article class="voice-card">
+            <div class="voice-card__side">
+              <span class="voice-card__number">01</span>
+              <div class="voice-card__quote-icon">
+                <i class="fa-solid fa-quote-left"></i>
+              </div>
+
+              <div class="voice-card__rating">
+                <span>5.0</span>
+                <div>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="voice-card__content">
+              <span class="voice-card__label">Training Feedback</span>
+
+              <blockquote>
+                “He is a dedicated trainee with a clear passion for learning.
+                His attention to detail and willingness to improve stand out in every task.”
+              </blockquote>
+
+              <div class="voice-card__person">
+                <div class="voice-avatar voice-avatar--blue">MA</div>
+
+                <div>
+                  <h3>Mohamed Ahmed</h3>
+                  <p>Training Instructor</p>
+                </div>
+
+                <i class="fa-solid fa-circle-check voice-card__verified"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="voice-card">
+            <div class="voice-card__side voice-card__side--purple">
+              <span class="voice-card__number">02</span>
+              <div class="voice-card__quote-icon">
+                <i class="fa-solid fa-quote-left"></i>
+              </div>
+
+              <div class="voice-card__rating">
+                <span>5.0</span>
+                <div>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="voice-card__content">
+              <span class="voice-card__label voice-card__label--purple">
+                Team Collaboration
+              </span>
+
+              <blockquote>
+                “He brings positive energy to the team and turns ideas into
+                practical solutions. Working with him is always organized and productive.”
+              </blockquote>
+
+              <div class="voice-card__person">
+                <div class="voice-avatar voice-avatar--purple">SA</div>
+
+                <div>
+                  <h3>Sarah Ali</h3>
+                  <p>Project Teammate</p>
+                </div>
+
+                <i class="fa-solid fa-circle-check voice-card__verified"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="voice-card">
+            <div class="voice-card__side voice-card__side--cyan">
+              <span class="voice-card__number">03</span>
+              <div class="voice-card__quote-icon">
+                <i class="fa-solid fa-quote-left"></i>
+              </div>
+
+              <div class="voice-card__rating">
+                <span>5.0</span>
+                <div>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="voice-card__content">
+              <span class="voice-card__label voice-card__label--cyan">
+                Professional Growth
+              </span>
+
+              <blockquote>
+                “Creative, reliable, and always eager to learn. His strong
+                curiosity and commitment make him a valuable developer.”
+              </blockquote>
+
+              <div class="voice-card__person">
+                <div class="voice-avatar voice-avatar--cyan">OM</div>
+
+                <div>
+                  <h3>Omar Mostafa</h3>
+                  <p>Developer & Colleague</p>
+                </div>
+
+                <i class="fa-solid fa-circle-check voice-card__verified"></i>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="voices__navigation">
+        <button class="voices__arrow" id="voicesPrev" aria-label="Previous testimonial">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="voices__dots" id="voicesDots"></div>
+
+        <button class="voices__arrow" id="voicesNext" aria-label="Next testimonial">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    
+
+<!-- ==================== SERVICES ==================== -->
+<section class="nova-services" id="services">
+  <div class="nova-services__glow nova-services__glow--one"></div>
+  <div class="nova-services__glow nova-services__glow--two"></div>
+
+  <div class="container">
+    <header class="nova-services__heading fade-up">
+      <span class="nova-services__eyebrow">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        What I Do
+      </span>
+
+      <h2>My <span>Services</span></h2>
+
+      <p>
+        Turning ideas into polished, high-performance digital experiences.
+      </p>
+    </header>
+
+    <div class="nova-services__grid">
+      <!-- Service 1 -->
+      <article class="nova-service-card nova-service-card--primary hover-card fade-up">
+        <span class="nova-service-card__number">01</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+
+        <h3>AI Model</h3>
+
+        <p>
+          Developing and experimenting with AI models to solve problems and create smart digital solutions.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>Machine Learning</span>
+          <span>AI</span>
+          <span>Automation</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <!-- Service 2 -->
+      <article class="nova-service-card nova-service-card--purple hover-card fade-up">
+        <span class="nova-service-card__number">02</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-pen-ruler"></i>
+        </div>
+
+        <h3>UI / UX Design</h3>
+
+        <p>
+          Designing clear, elegant interfaces that make every user interaction simple, useful, and enjoyable.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>Figma</span>
+          <span>Wireframes</span>
+          <span>Prototype</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <!-- Service 3 -->
+      <article class="nova-service-card nova-service-card--cyan hover-card fade-up">
+        <span class="nova-service-card__number">03</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-image"></i>
+        </div>
+
+        <h3>Photoshop</h3>
+
+        <p>
+          Creating and editing professional visuals, graphics, and digital artwork using Adobe Photoshop.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>Photo Editing</span>
+          <span>Graphics</span>
+          <span>Creative Design</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <!-- Service 4 -->
+      <article class="nova-service-card nova-service-card--green hover-card fade-up">
+        <span class="nova-service-card__number">04</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-paintbrush"></i>
+        </div>
+
+        <h3>Canva Design</h3>
+
+        <p>
+          Designing creative posters, social media content, and branding materials using Canva.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>Canva</span>
+          <span>Branding</span>
+          <span>Social Media</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <!-- Service 5 -->
+      <article class="nova-service-card nova-service-card--orange hover-card fade-up">
+        <span class="nova-service-card__number">05</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <h3>Frontend Development</h3>
+
+        <p>
+          Building fast, responsive, and modern websites with clean code and smooth user experiences.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <!-- Service 6 -->
+      <article class="nova-service-card nova-service-card--pink hover-card fade-up">
+        <span class="nova-service-card__number">06</span>
+
+        <div class="nova-service-card__icon">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+
+        <h3>Flutter Development</h3>
+
+        <p>
+          Creating beautiful cross-platform mobile applications with Flutter that work seamlessly on Android and iOS.
+        </p>
+
+        <div class="nova-service-card__tags">
+          <span>Flutter</span>
+          <span>Dart</span>
+          <span>Firebase</span>
+        </div>
+
+        <a href="#contact" class="nova-service-card__link">
+          Let’s build it <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+    </div>
+
+    <div class="nova-services__statement fade-up">
+      <div class="nova-services__statement-icon">
+        <i class="fa-solid fa-bolt"></i>
+      </div>
+
+      <p>
+        Have an idea in mind? <strong>Let’s transform it into something remarkable.</strong>
+      </p>
+
+      <a href="#contact">
+        Start a project <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text wow fadeIn">Get In Touch</h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12 wow fadeIn" data-wow-delay="0.2s">
+                Have a project in mind or want to discuss potential opportunities? Feel free to reach out!
+            </p>
+            
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 contact-container wow fadeIn" data-wow-delay="0.4s">
+                <!-- Contact Form -->
+                <div class="lg:w-1/2 contact-form">
+                    <form class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-xl shadow-sm">
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-press-effect w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="lg:w-1/2 contact-info">
+                    <div class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-xl shadow-sm h-full">
+                        <h3 class="text-xl font-semibold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-1">Location</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">Sharkia, Egypt</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-100 dark:bg-purple-900 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-1">Email</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">esraaeid050@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-green-100 dark:bg-green-900 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-phone-alt text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-1">Phone</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">+20 10 26659718</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-yellow-100 dark:bg-yellow-900 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-clock text-yellow-600 dark:text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-1">Working Hours</h4>
+                                    <p class="text-gray-600 dark:text-gray-400">Mon-Fri: 9AM - 5PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <!-- <a href="#" class="social-icon bg-gray-100 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-100 dark:hover:bg-blue-900 transition">
+                                    <i class="fab fa-twitter text-blue-400"></i>
+                                </a> -->
+                                <a href="https://www.linkedin.com/in/esraa-eid8" class="social-icon bg-gray-100 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 dark:hover:bg-blue-900 transition">
+                                    <i class="fab fa-linkedin-in text-blue-400"></i>
+                                </a>
+                                <a href="https://github.com/esraaeid8" class="social-icon bg-gray-100 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-800 dark:hover:bg-gray-600 transition">
+                                    <i class="fab fa-github text-gray-600 dark:text-gray-300"></i>
+                                </a>
+                                <a href="https://www.facebook.com/share/1HLDqhpvWt/" class="social-icon bg-gray-100 dark:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-500 dark:hover:bg-pink-900 transition">
+                                    <i class="fab fa-instagram text-pink-400"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-950 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 footer-grid">
+                <div class="wow fadeIn" data-wow-delay="0.1s">
+                    <h3 class="text-xl font-bold gradient-text mb-4">Portfolio</h3>
+                    <p class="mb-4">
+                        Creating digital experiences that are fast, accessible, and visually appealing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <!-- <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a> -->
+                        <a href="https://www.linkedin.com/in/esraa-eid8" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/esraaeid8" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1HLDqhpvWt/" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="wow fadeIn" data-wow-delay="0.2s">
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About</a></li>
+                        <li><a href="#skills" class="hover:text-white transition">Skills</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="wow fadeIn" data-wow-delay="0.3s">
+                    <h4 class="text-lg font-semibold text-white mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mobile Development</a></li>
+                        <li><a href="#" class="hover:text-white transition">UI/UX Design</a></li>
+                        <li><a href="#" class="hover:text-white transition">Consulting</a></li>
+                        <li><a href="#" class="hover:text-white transition">Technical Writing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="wow fadeIn" data-wow-delay="0.4s">
+                    <h4 class="text-lg font-semibold text-white mb-4">Newsletter</h4>
+                    <p class="mb-4">
+                        Subscribe to my newsletter for the latest updates and articles.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center wow fadeIn" data-wow-delay="0.5s">
+                <p>&copy; 2026 Esraa Eid. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition opacity-0 invisible z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+   <script>
+  // Initialize WOW.js for animations
+  if (typeof WOW !== "undefined") {
+    new WOW().init();
+  }
+
+  // Dark/Light mode toggle
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const html = document.documentElement;
+
+  const savedTheme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  if (savedTheme === 'dark') {
+    html.classList.add('dark');
+  } else {
+    html.classList.remove('dark');
+  }
+
+  if (darkModeToggle) {
+    darkModeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const currentTheme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', currentTheme);
+    });
+  }
+
+  // Mobile menu toggle (موحّد على is-open)
+  const mobileMenuButton = document.getElementById('mobileMenuButton');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+      const menuIsOpen = mobileMenu.classList.toggle("is-open");
+      mobileMenuButton.setAttribute("aria-expanded", menuIsOpen ? "true" : "false");
+      mobileMenuButton.innerHTML = menuIsOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("is-open");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+        mobileMenuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
+
+  // Back to top button
+  const backToTopButton = document.getElementById('backToTop');
+  if (backToTopButton) {
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopButton.classList.remove('opacity-0', 'invisible');
+        backToTopButton.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopButton.classList.remove('opacity-100', 'visible');
+        backToTopButton.classList.add('opacity-0', 'invisible');
+      }
+    });
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Typing animation for name
+  const nameElement = document.getElementById('animatedName');
+  if (nameElement) {
+    const names = ['Esraa Eid', 'Flutter Developer', 'UI/UX Designer', 'Creator'];
+    let currentNameIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 150;
+
+    function typeName() {
+      const currentName = names[currentNameIndex];
+      if (isDeleting) {
+        nameElement.textContent = currentName.substring(0, charIndex - 1);
+        charIndex--;
+        typingSpeed = 50;
+      } else {
+        nameElement.textContent = currentName.substring(0, charIndex + 1);
+        charIndex++;
+        typingSpeed = 150;
+      }
+
+      if (!isDeleting && charIndex === currentName.length) {
+        isDeleting = true;
+        typingSpeed = 1000;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        currentNameIndex = (currentNameIndex + 1) % names.length;
+        typingSpeed = 500;
+      }
+      setTimeout(typeName, typingSpeed);
+    }
+    setTimeout(typeName, 1000);
+  }
+
+  // Animate skill bars
+  function animateSkillBars() {
+    const skillBars = document.querySelectorAll('.skill-bar');
+    skillBars.forEach(bar => {
+      const width = bar.style.width;
+      bar.style.width = '0';
+      setTimeout(() => { bar.style.width = width; }, 100);
+    });
+  }
+
+  const skillsSection = document.getElementById('skills');
+  if (skillsSection) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkillBars();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    observer.observe(skillsSection);
+  }
+
+  // Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Testimonials slider
+  const voicesRail = document.getElementById("voicesRail");
+  const voiceSlides = document.querySelectorAll(".voice-card");
+  const voicesDots = document.getElementById("voicesDots");
+  const voicesPrev = document.getElementById("voicesPrev");
+  const voicesNext = document.getElementById("voicesNext");
+
+  if (voicesRail && voiceSlides.length && voicesDots && voicesPrev && voicesNext) {
+    let activeVoice = 0;
+    let autoVoiceSlide;
+
+    voiceSlides.forEach((slide, index) => {
+      const dot = document.createElement("button");
+      dot.className = "voices__dot";
+      dot.setAttribute("aria-label", `Show testimonial ${index + 1}`);
+      dot.addEventListener("click", () => {
+        activeVoice = index;
+        renderVoiceSlide();
+        restartAutoSlide();
+      });
+      voicesDots.appendChild(dot);
+    });
+
+    const allVoiceDots = document.querySelectorAll(".voices__dot");
+
+    function renderVoiceSlide() {
+      voicesRail.style.transform = `translateX(-${activeVoice * 100}%)`;
+      allVoiceDots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === activeVoice);
+      });
+    }
+
+    function nextVoice() {
+      activeVoice = (activeVoice + 1) % voiceSlides.length;
+      renderVoiceSlide();
+    }
+
+    function previousVoice() {
+      activeVoice = (activeVoice - 1 + voiceSlides.length) % voiceSlides.length;
+      renderVoiceSlide();
+    }
+
+    voicesNext.addEventListener("click", () => { nextVoice(); restartAutoSlide(); });
+    voicesPrev.addEventListener("click", () => { previousVoice(); restartAutoSlide(); });
+
+    function startAutoSlide() { autoVoiceSlide = setInterval(nextVoice, 5500); }
+    function restartAutoSlide() { clearInterval(autoVoiceSlide); startAutoSlide(); }
+
+    renderVoiceSlide();
+    startAutoSlide();
+  }
+
+  // Navbar behavior
+  document.addEventListener("DOMContentLoaded", function () {
+    const nav = document.getElementById("portfolioNav");
+    if (!nav || !mobileMenuButton || !mobileMenu) return;
+
+    window.addEventListener("scroll", function () {
+      nav.classList.toggle("is-scrolled", window.scrollY > 25);
+    });
+
+    const navLinks = document.querySelectorAll(".portfolio-nav__link, .portfolio-nav__mobile-link");
+    const ids = ["home", "about", "skills", "education", "experience", "services", "projects", "testimonials", "articles", "contact"];
+    const pageSections = ids.map(id => document.getElementById(id)).filter(Boolean);
+
+    function activateLink(sectionId) {
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === "#" + sectionId;
+        link.classList.toggle("is-active", isActive);
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          activateLink(entry.target.id);
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+
+    pageSections.forEach(section => observer.observe(section));
+  });
+</script>
+
+
+
+</body>
+</html>
